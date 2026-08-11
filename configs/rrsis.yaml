@@ -1,0 +1,31 @@
+_base_: default.yaml
+
+experiment:
+  name: firm_rrsis_qwen3vl_4b
+
+model:
+  base_model: models/Qwen3-VL-4B-Instruct
+  model_scale: 4b
+  tie_word_embeddings: true
+
+data:
+  dataset: rrsis
+  referring_repeat: 2
+  resample_long_side: 1024
+
+optim:
+  max_steps: 2000
+  batch_size: 8
+  grad_accum_steps: 2
+
+checkpoint:
+  save_interval: 2000
+
+eval:
+  interval: 2000
+  split: val
+  batch_size: 1
+
+gpu:
+  ids: [0, 1, 2, 3]
+  multi_mode: ddp

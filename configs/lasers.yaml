@@ -1,0 +1,32 @@
+_base_: default.yaml
+
+experiment:
+  name: firm_lasers_qwen3vl_4b
+
+model:
+  base_model: models/Qwen3-VL-4B-Instruct
+  model_scale: 4b
+  tie_word_embeddings: true
+
+data:
+  dataset: lasers
+
+continuous:
+  use_gate: false
+
+optim:
+  max_steps: 2280
+  batch_size: 8
+  grad_accum_steps: 2
+
+checkpoint:
+  save_interval: 2280
+
+eval:
+  interval: 2280
+  split: all
+  batch_size: 1
+
+gpu:
+  ids: [0, 1, 2, 3]
+  multi_mode: ddp

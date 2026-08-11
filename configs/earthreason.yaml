@@ -1,0 +1,32 @@
+_base_: default.yaml
+
+experiment:
+  name: firm_earthreason_qwen3vl_4b
+
+model:
+  base_model: models/Qwen3-VL-4B-Instruct
+  model_scale: 4b
+  tie_word_embeddings: true
+
+data:
+  dataset: earthreason
+  resample_long_side: 1024
+  question_sampling: all
+  skip_empty_answer: true
+
+optim:
+  max_steps: 1083
+  batch_size: 8
+  grad_accum_steps: 2
+
+checkpoint:
+  save_interval: 1083
+
+eval:
+  interval: 1083
+  split: val
+  batch_size: 1
+
+gpu:
+  ids: [0, 1, 2, 3]
+  multi_mode: ddp
