@@ -13,8 +13,8 @@ env/
 .env.*
 
 # Local models, datasets, and outputs
-models/
-data/
+/models/
+/data/
 outputs/
 logs/
 runs/

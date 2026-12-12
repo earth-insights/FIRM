@@ -1,42 +1,67 @@
 # FIRM
 
-FIRM (Fine-Grained Intra-Token Representation of Masks) represents each compressed visual token with a 2x2 binary sub-cell mask code and refines the resulting structural field with a lightweight continuous renderer for fine-grained remote-sensing reasoning segmentation.
+**FIRM: Fine-Grained Intra-Token Representation of Masks for Remote Sensing Reasoning Segmentation**
 
-## Configurations
+[![arXiv](https://img.shields.io/badge/arXiv-2608.13980-b31b1b.svg)](https://arxiv.org/abs/2608.13980)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-The release provides one Qwen3-VL-4B default configuration for each dataset:
+> **Note:** This repository is the code used in the paper. We are reorganizing it, and a cleaner, better-documented version will be released in a future update.
 
-- `configs/lasers.yaml`
-- `configs/drseg.yaml`
-- `configs/earthreason.yaml`
-- `configs/risbench.yaml`
-- `configs/rrsis.yaml`
+## Overview
 
-All dataset configurations inherit the shared settings in `configs/default.yaml`.
+FIRM represents each compressed visual token with an `r × r` binary sub-cell mask code, then refines the decoded structural field with a lightweight continuous renderer. The method targets fine-grained reasoning and referring segmentation in remote-sensing images.
 
-## Local Paths
+<p align="center">
+  <img src="assets/framework.png" alt="Overview of the FIRM pipeline" width="95%">
+</p>
 
-Run commands from the repository root. Place the model and datasets under the configured relative paths:
+The code includes training and evaluation entry points, dataset loaders, model components, and configurations for five benchmarks.
 
-```text
-models/Qwen3-VL-4B-Instruct
-data/LaSeRS
-data/DRSeg
-data/EarthReason
-data/RISBench_dataset
-data/RRSIS-D/rrsis/RRSIS-D
-```
+## Model and datasets
 
-Update the relative paths or GPU IDs in the YAML files when using a different local layout.
+The configurations use Qwen3-VL-4B-Instruct at `models/Qwen3-VL-4B-Instruct` by default. Put the model at that path or change `model.base_model` in the configuration.
 
-## Train
+Each dataset configuration inherits shared defaults from `configs/default.yaml`.
+
+| Configuration | Dataset | Default data path |
+| --- | --- | --- |
+| `configs/lasers.yaml` | LaSeRS | `data/LaSeRS` |
+| `configs/drseg.yaml` | DRSeg | `data/DRSeg` |
+| `configs/earthreason.yaml` | EarthReason | `data/EarthReason` |
+| `configs/risbench.yaml` | RISBench | `data/RISBench_dataset` |
+| `configs/rrsis.yaml` | RRSIS-D | `data/RRSIS-D/rrsis/RRSIS-D` |
+
+Model weights and datasets come from their original sources. Edit the paths and `gpu.ids` in the YAML files to match your setup.
+
+## Training
+
+Run from the repository root:
 
 ```bash
 python scripts/train.py --config configs/lasers.yaml
 ```
 
-## Evaluate
+Use another configuration for a different dataset.
+
+## Evaluation
 
 ```bash
 python scripts/eval.py --config configs/lasers.yaml --checkpoint outputs/run_name --split all
 ```
+
+## Citation
+
+If you find this work useful, please cite:
+
+```bibtex
+@article{tang2026firm,
+  title   = {FIRM: Fine-Grained Intra-Token Representation of Masks for Remote Sensing Reasoning Segmentation},
+  author  = {Tang, Weidong and Li, Kaiyu and Wang, Yikai and Wu, Yanan and Gan, Haotian and Wang, Shihong and Cao, Xiangyong},
+  journal = {arXiv preprint arXiv:2608.13980},
+  year    = {2026}
+}
+```
+
+## License
+
+The source code is released under the MIT License. See [LICENSE](LICENSE). Datasets, pretrained model weights, and other third-party materials may have separate terms.
